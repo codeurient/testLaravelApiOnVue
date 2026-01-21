@@ -1,5 +1,24 @@
 <script setup>
+import { onMounted, ref } from 'vue';
 import HelloWorld from './components/HelloWorld.vue'
+
+const prompts = ref([])
+
+onMounted(() => {
+  fetch('http://laravelapi.test/api/v1/prompt-generations',{
+    headers: {
+        'Content-type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer 3|fLvZGj3MQXFxb3u7azibvKQgp9IuBgm6INdQuEeGd1d0403b',
+    }
+  })
+  .then(response => response.json())
+  .then(results => {
+    debugger;
+    prompts.value = results.data
+  })
+})
+
 </script>
 
 <template>
